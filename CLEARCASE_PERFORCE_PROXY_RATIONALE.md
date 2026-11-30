@@ -122,20 +122,7 @@ Equivalent ClearCase pipeline: `VOB → cleartool extraction → custom converte
 
 ---
 
-## 8. Glossary and references
-
-**VOB:** Versioned Object Base (ClearCase repository). 
-**UCM:** Unified Change Management (ClearCase streams, activities, baselines). 
-**Config Spec:** rules that select which element versions a view shows. 
-**Depot / Stream / Changelist:** Perforce repository, branch-like line of development, and atomic change. 
-**GHEC:** GitHub Enterprise Cloud. **Git LFS:** Git Large File Storage.
-
-References: 
-Git docs – `git-p4` and `git fast-import`; 
-GitHub Docs – GitHub Importer and GitHub Enterprise Importer (scope: neither supports Perforce or ClearCase natively); 
-Perforce Helix Core docs (streams, protections); internal: *ClearCase_Perforce_GitHub_Migration_POC.docx*, *ClearCase_to_GitHub_Migration_Matrix_One_Page.docx*, *P4-GitHub migration.docx*.
-
-## 9. Pipelines and Integration Tools
+## 8. Pipelines and Integration Tools
 
 **Top 3 CI/CD tools used with ClearCase:** the tools most often paired with ClearCase are Jenkins, IBM Rational Build Forge and IBM UrbanCode. This ranking comes from general industry knowledge, not from anything tested in this POC.
 
@@ -147,7 +134,7 @@ Perforce Helix Core docs (streams, protections); internal: *ClearCase_Perforce_G
 
 *Honourable mentions:* TeamCity and Atlassian Bamboo also had ClearCase support, but it is less common and their ClearCase connectors are largely out of support.
 
-## 10. Migration Summary
+## 9. Migration Summary
 
 **Migrated**
 
@@ -161,3 +148,19 @@ Perforce Helix Core docs (streams, protections); internal: *ClearCase_Perforce_G
 
 1. **Stream relationships:** parent/child links lost; merges are plain commits; renames show as delete + add.
 2. **Perforce-only items:** permissions, triggers, workspace specs, shelved/pending changelists, jobs, reviews. Executable bit likely lost on Windows; 
+
+
+## 10. Glossary and references
+
+**VOB:** Versioned Object Base (ClearCase repository).
+
+**UCM:** Unified Change Management (ClearCase streams, activities, baselines).
+
+**Config Spec:** rules that select which element versions a view shows.
+
+**Depot / Stream / Changelist:** Perforce repository, branch-like line of development, and atomic change.
+
+References: 
+Git docs – `git-p4` and `git fast-import`; 
+GitHub Docs – GitHub Importer and GitHub Enterprise Importer (scope: neither supports Perforce or ClearCase natively); 
+Perforce Helix Core docs (streams, protections); internal: *ClearCase_Perforce_GitHub_Migration_POC.docx*, *ClearCase_to_GitHub_Migration_Matrix_One_Page.docx*, *P4-GitHub migration.docx*.
