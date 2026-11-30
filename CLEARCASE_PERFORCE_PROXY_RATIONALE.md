@@ -68,6 +68,8 @@
 
 **Out of scope for both systems:** PRs, issues, and CI/CD run history. Neither ClearCase nor Perforce stores these. They are migrated from their own source systems (Jira/ClearQuest, Jenkins), or the pipelines are rebuilt as GitHub Actions.
 
+**Merge requests and review metadata:** ClearCase has no native merge-request or pull-request concept, and Perforce Helix Core similarly stores source history as submitted changelists rather than native merge requests. Perforce review tools such as Helix Swarm maintain review data separately. Conversion tools and bridges such as `git-p4`, `p4-fusion`, and Git Fusion migrate or synchronize submitted source-control changes, branches, and tags; open shelves and external review metadata are not migrated as GitHub pull requests. GitHub pull requests must be recreated or not recreated according to the approved workflow.
+
 **ClearCase pipelines and integrations (possible paths):**
 - **CI/CD:** Jenkins/ClearCase plugin or clearmake builds → GitHub Actions (or Jenkins repointed to GitHub). Build avoidance (derived objects) → Actions caching and artifacts.
 - **Triggers:** pre/post-op triggers → branch protection/rulesets, required status checks, Actions workflows, or webhooks.
@@ -86,7 +88,7 @@ Equivalent ClearCase pipeline: `VOB → cleartool extraction → custom converte
 | Check | Perforce source | GitHub result | Status |
 |---|---|---|---|
 | Streams → branches | 4 streams (Main, mainline, Release-1.2, feature_1.2.3) | 4 branches; heads match local refs | Done |
-| Labels → tags | 4 labels | 4 annotated tags (`The_Matrix`, `feat-1.2.3`, `lord-of-the_rings-steady-1.2`, `phoenix-rises-1.2.3`), each on the expected branch tip | Done |
+| Labels → tags | 4 labels | 4 annotated tags (`The_Matrix`, `feat-1.2.3`, `phoenix-rises-1.2.3`), each on the expected branch tip | Done |
 | Changelist history | Submitted changelists | 13 commits across all branches | Done (author/date spot-check recommended) |
 | Large/binary files (LFS) | None in sample | 0 LFS objects | Pending: add a binary sample |
 | Permissions / rulesets | Protections table | Not configured yet | Pending |
@@ -122,13 +124,40 @@ Equivalent ClearCase pipeline: `VOB → cleartool extraction → custom converte
 
 ## 8. Glossary and references
 
-**VOB:** Versioned Object Base (ClearCase repository). **UCM:** Unified Change Management (ClearCase streams, activities, baselines). **Config Spec:** rules that select which element versions a view shows. **Depot / Stream / Changelist:** Perforce repository, branch-like line of development, and atomic change. **GHEC:** GitHub Enterprise Cloud. **Git LFS:** Git Large File Storage.
+**VOB:** Versioned Object Base (ClearCase repository). 
+**UCM:** Unified Change Management (ClearCase streams, activities, baselines). 
+**Config Spec:** rules that select which element versions a view shows. 
+**Depot / Stream / Changelist:** Perforce repository, branch-like line of development, and atomic change. 
+**GHEC:** GitHub Enterprise Cloud. **Git LFS:** Git Large File Storage.
 
-References: Git docs – `git-p4` and `git fast-import`; GitHub Docs – GitHub Importer and GitHub Enterprise Importer (scope: neither supports Perforce or ClearCase natively); Perforce Helix Core docs (streams, protections); internal: *ClearCase_Perforce_GitHub_Migration_POC.docx*, *ClearCase_to_GitHub_Migration_Matrix_One_Page.docx*, *P4-GitHub migration.docx*.
+References: 
+Git docs – `git-p4` and `git fast-import`; 
+GitHub Docs – GitHub Importer and GitHub Enterprise Importer (scope: neither supports Perforce or ClearCase natively); 
+Perforce Helix Core docs (streams, protections); internal: *ClearCase_Perforce_GitHub_Migration_POC.docx*, *ClearCase_to_GitHub_Migration_Matrix_One_Page.docx*, *P4-GitHub migration.docx*.
 
-## 9. Approval
+## 9. Pipelines and Integration Tools
 
-| Role | Name | Date | Decision |
-|---|---|---|---|
-| Migration lead | | | |
-| Customer stakeholder | | | |
+**Top 3 CI/CD tools used with ClearCase:** the tools most often paired with ClearCase are Jenkins, IBM Rational Build Forge and IBM UrbanCode. This ranking comes from general industry knowledge, not from anything tested in this POC.
+
+| # | Tool | How it works with ClearCase | Why teams pick it | Path to GitHub |
+|---|---|---|---|---|
+| 1 | **Jenkins** (earlier Hudson) | The ClearCase plugin and the ClearCase UCM plugin check out snapshot views, watch for changes, and can create baselines after a build | Free, the most widely used, and has a large plugin ecosystem | **Easiest.** Keep Jenkins and point it at GitHub, or rewrite the jobs as GitHub Actions workflows. |
+| 2 | **IBM Rational Build Forge** | Runs `cleartool` and `clearmake` steps from build projects; often linked to ClearQuest records | Common in IBM Rational shops on legacy enterprise and C/C++ builds | **Moderate.** Build Forge is outdated, so rebuild its projects as GitHub Actions or Jenkins pipelines and replace `clearmake` with Make, CMake or MSBuild. |
+| 3 | **IBM UrbanCode Build / Deploy** (now sold by HCL) | UrbanCode Build pulls source from ClearCase; UrbanCode Deploy promotes builds through environments based on UCM baselines | Release and deployment orchestration with approvals | **Low effort** for UrbanCode Deploy, since it can take artifacts from GitHub Actions. Replace UrbanCode Build with Actions. |
+
+*Honourable mentions:* TeamCity and Atlassian Bamboo also had ClearCase support, but it is less common and their ClearCase connectors are largely out of support.
+
+## 10. Migration Summary
+
+**Migrated**
+
+1. **History:** all files and changelists (13 commits).
+2. **Commit details:** descriptions, changelist numbers, authors and dates carried over (not yet spot-checked).
+3. **Streams:** `Main`, `mainline`, `Release-1.2`, `feature_1.2.3` are now GitHub branches.
+4. **Labels:** 4 labels are now tags.
+5. **Large/binary files:** LFS (Git Large File Storage) can be used, but it is untested in this migration.
+
+**Not migrated**
+
+1. **Stream relationships:** parent/child links lost; merges are plain commits; renames show as delete + add.
+2. **Perforce-only items:** permissions, triggers, workspace specs, shelved/pending changelists, jobs, reviews. Executable bit likely lost on Windows; 
