@@ -1,0 +1,41 @@
+# IDE and editor files
+.vscode/
+.idea/
+*.code-workspace
+.specstory/
+
+# Migration samples
+samples/
+streamsDepot/
+
+# Build output
+build/
+cmake-build-*/
+out/
+dist/
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.so
+*.dylib
+*.dll
+*.exe
+*.a
+*.lib
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Migration credentials and temporary exports
+*.p4pass
+*.p4tickets
+*p4tickets*
+.env
+.env.*
