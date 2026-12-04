@@ -17,7 +17,11 @@ and small source snapshots used to validate migration workflows.
 - [Perforce migration overview](docs/perforce/PERFORCE_TO_GITHUB_MIGRATION.md)
 - [Perforce migration runbook](docs/perforce/PERFORCE_TO_GITHUB_STEP_BY_STEP.md)
 - [Perforce command reference](docs/perforce/p4-commands.md)
-- [ClearCase POC overview](docs/clearcase/ClearCase_Perforce_GitHub_Migration_POC.md)
+- [ClearCase snapshot migration runbook](docs/clearcase/runbooks/CLEARCASE_TO_GITHUB_SNAPSHOT_RUNBOOK.md)
+- [ClearCase snapshot migration runbook](docs/clearcase/runbooks/CLEARCASE_TO_GITHUB_SNAPSHOT_RUNBOOK.md)
+- [ClearCase POC overview](docs/clearcase/poc/ClearCase_Perforce_GitHub_Migration_POC.md)
+- [ClearCase documentation index](docs/clearcase/README.md)
+- [ClearCase documentation index](docs/clearcase/README.md)
 
 ## Source snapshots
 
