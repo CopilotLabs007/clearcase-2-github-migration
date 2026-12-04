@@ -1,6 +1,14 @@
 # Legacy Monolithic C++ Snapshot Migration and Cutover Guide
 
-A legacy, monolithic C++ application with many ClearCase versions is a strong candidate for snapshot migration.
+## Overview
+
+Migrating a monolithic C++ repository from IBM Rational ClearCase to GitHub requires more than copying files and pushing them to Git.
+
+Legacy monolithic C++ applications with many ClearCase versions are strong candidates for snapshot migration because:
+
+- Snapshot migration is typically the safest starting point for legacy monoliths.
+- The migration can establish a clean, buildable baseline without replaying all historical file versions.
+- Complete history migration can be expensive and may not map cleanly to Git's atomic commit model because ClearCase tracks file versions and branches differently.
 
 ## Recommended Approaches
 
