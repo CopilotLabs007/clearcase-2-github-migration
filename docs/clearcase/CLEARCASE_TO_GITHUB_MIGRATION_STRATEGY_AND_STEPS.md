@@ -16,6 +16,8 @@ cleartool lsbranch -short
 - **Snapshot migration:** Move the latest approved contents into Git. This is simpler and often best for a first migration.
 - **History migration:** Convert ClearCase versions, branches, labels, and—if using UCM—activities and baselines. This needs a ClearCase-aware conversion process and a proof of concept; GitHub does not import ClearCase directly.
 
+For the history-migration inventory, import, and push commands, see [ClearCase to GitHub history migration commands](CLEARCASE_TO_GITHUB_HISTORY_MIGRATION_COMMANDS.md).
+
 For history migration, agree on mappings first: ClearCase branches to Git branches, labels or UCM baselines to Git tags, and authors to Git identities. Keep the original VOB read-only for audit until the migration is verified.
 
 ## 2. Prepare and export the source
